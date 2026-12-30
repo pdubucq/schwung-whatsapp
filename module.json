@@ -1,6 +1,6 @@
 {
   "id": "whatsapp",
-  "name": "Share with WhatsApp",
+  "name": "WhatsApp",
   "version": "0.1.0",
   "abbrev": "WA",
   "component_type": "tool",

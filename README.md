@@ -62,14 +62,14 @@ You need:
 
 ### Install from Schwung Manager
 
-Install **Share with WhatsApp** from the module manager
+Install **WhatsApp** from the module manager
 (`http://move.local:7700`) and enable its background service. On a first
 install through the manager the service is switched on and started
 automatically.
 
 ### Pair
 
-1. Open **Share with WhatsApp** in the Tools menu.
+1. Open **WhatsApp** in the Tools menu.
 2. Enter your phone number in international format (digits and a leading `+`).
 3. The Move shows an 8-character code.
 4. On your phone: **WhatsApp → Linked devices → Link with phone number**, then
@@ -158,20 +158,29 @@ Leave it out to send to yourself.
 ## Development
 
 ```bash
-./scripts/build.sh      # cross-build for the Move (ARM64) into dist/
-./scripts/install.sh    # copy to the Move as ableton (DEVICE=…, DEVICE_USER=…)
+./scripts/test.sh                 # go test, in the build image (SKIP_DOCKER=1 for local Go)
+./scripts/build.sh                # cross-build for the Move (ARM64) into dist/
+./scripts/install.sh              # copy to the Move as ableton (DEVICE=…, DEVICE_USER=…)
+./scripts/release.sh 0.1.0        # GitHub release with the tarball attached (needs gh)
 ```
 
 The service is a static pure-Go binary (`CGO_ENABLED=0`; SQLite is compiled in
 via `modernc.org/sqlite`), so the ARM64 cross-build needs no C toolchain.
-`./scripts/build.sh` runs in Docker (Go 1.27) by default; with a local Go
-1.26+ toolchain, run `SKIP_DOCKER=1 ./scripts/build.sh` instead.
+`scripts/build.sh` and `scripts/test.sh` run in Docker (Go 1.27; on Windows
+from Git Bash through Docker in WSL) by default; with a local Go 1.26+
+toolchain, set `SKIP_DOCKER=1`.
 
 `go test` covers the service's non-network parts: path validation (outside
 `/data/UserData`, symlinks, missing files), the media-type mapping, the
 busy/unlinked responses, state transitions, and the session path resolved from
 `SCHWUNG_MODULE_DIR`. Linking and sending are verified against a real account
-with the device checklist in `PLAN.md`.
+on a device.
+
+`release.sh <version>` checks that `module.json` and `release.json` already
+carry the version, runs the tests, rebuilds the tarball, verifies the tarball's
+`module.json`, and publishes a GitHub release (tag `v<version>`, asset
+`whatsapp-module.tar.gz`) with `gh`. Bump both version fields, commit, push to
+`main`, then run it.
 
 ## Layout
 
@@ -183,8 +192,7 @@ service.sh                  service entry: exec's wa-service
 cmd/wa-service/             the daemon: whatsmeow client, HTTP on 127.0.0.1:18472
 internal/store/             sqlite session store wiring
 internal/sender/            path validation, media-type mapping, upload/send
-scripts/                    build.sh, install.sh, release.sh
-PLAN.md                     design plan
+scripts/                    build, test, install, release; in-docker/ runs inside Docker
 ```
 
 ## Licence

@@ -1,5 +1,5 @@
 /*
- * Share with WhatsApp - Schwung tool UI
+ * WhatsApp - Schwung tool UI
  *
  * Screens: service check, pair prompt, phone entry, pairing code, file
  * browser, send confirm, sending, result.
