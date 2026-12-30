@@ -1,0 +1,10 @@
+{
+  "id": "whatsapp",
+  "name": "Share with WhatsApp",
+  "version": "0.1.0",
+  "abbrev": "WA",
+  "component_type": "tool",
+  "min_host_version": "1.12.0",
+  "tool_config": { "interactive": true, "skip_file_browser": true },
+  "service": { "exec": "service.sh" }
+}

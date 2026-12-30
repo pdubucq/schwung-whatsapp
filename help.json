@@ -1,0 +1,186 @@
+{
+  "title": "Share with WhatsApp",
+  "children": [
+    {
+      "title": "Overview",
+      "lines": [
+        "Send any file from",
+        "your Move to your",
+        "phone through",
+        "WhatsApp.",
+        "",
+        "Uses your own",
+        "WhatsApp account as",
+        "one linked device.",
+        "",
+        "Unofficial client;",
+        "not affiliated with",
+        "WhatsApp or Meta."
+      ]
+    },
+    {
+      "title": "Controls",
+      "lines": [
+        "Jog wheel: scroll",
+        " the list, or change",
+        " the selected digit",
+        "",
+        "Jog click: open,",
+        " confirm, send, or",
+        " add the digit",
+        "",
+        "Back: up one folder",
+        " or cancel; at User",
+        " Library it leaves",
+        " the tool"
+      ]
+    },
+    {
+      "title": "Pairing",
+      "children": [
+        {
+          "title": "Link a phone",
+          "lines": [
+            "First time only.",
+            "",
+            "1. Click to pair.",
+            "2. Enter your phone",
+            "   number in",
+            "   international",
+            "   format, starting",
+            "   with +.",
+            "3. Jog changes the",
+            "   digit; Click adds",
+            "   it. DEL erases,",
+            "   OK submits.",
+            "4. An 8-character",
+            "   code appears."
+          ]
+        },
+        {
+          "title": "Enter the code",
+          "lines": [
+            "On your phone open",
+            "WhatsApp:",
+            "",
+            "Linked devices >",
+            "Link with phone",
+            "number",
+            "",
+            "Type the code shown",
+            "on the Move.",
+            "",
+            "The code expires",
+            "after about a",
+            "minute. Click on",
+            "the code screen for",
+            "a new one."
+          ]
+        },
+        {
+          "title": "Staying linked",
+          "lines": [
+            "The session is kept",
+            "on the Move, so you",
+            "only pair once.",
+            "",
+            "Reboots keep the",
+            "link. Uninstalling",
+            "the module removes",
+            "it, and you pair",
+            "again after a",
+            "reinstall."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Sending",
+      "lines": [
+        "Pick a file, confirm",
+        "with Click, and it",
+        "is uploaded and",
+        "sent.",
+        "",
+        "By default it goes",
+        "to Message Yourself",
+        "(your own number).",
+        "",
+        "Photos go as",
+        "images, music and",
+        "audio as audio,",
+        "video as video,",
+        "everything else as",
+        "a document that",
+        "keeps its filename.",
+        "",
+        "Only one send runs",
+        "at a time. Files up",
+        "to about 100 MB are",
+        "accepted."
+      ]
+    },
+    {
+      "title": "Where files are",
+      "lines": [
+        "The browser opens",
+        "in UserLibrary:",
+        "",
+        "/data/UserData/",
+        "  UserLibrary",
+        "",
+        "Folders are listed",
+        "first, then every",
+        "file in the current",
+        "folder (no filter).",
+        "",
+        "Back goes up one",
+        "folder and selects",
+        "where you came",
+        "from. At User",
+        "Library, Back",
+        "leaves the tool."
+      ]
+    },
+    {
+      "title": "Fixed recipient",
+      "lines": [
+        "To send to someone",
+        "instead of yourself,",
+        "put config.json in",
+        "the module folder:",
+        "",
+        "{",
+        "  \"recipient\":",
+        "    \"+491700000000\"",
+        "}",
+        "",
+        "Use international",
+        "format. Remove it",
+        "to send to",
+        "yourself again."
+      ]
+    },
+    {
+      "title": "Service off",
+      "lines": [
+        "If the tool says",
+        "Service off, the",
+        "background service",
+        "is not running.",
+        "",
+        "Open Schwung",
+        "Manager, go to the",
+        "Share with WhatsApp",
+        "module page, and",
+        "switch its service",
+        "on.",
+        "",
+        "The Move also needs",
+        "internet access",
+        "and a correct",
+        "system clock."
+      ]
+    }
+  ]
+}

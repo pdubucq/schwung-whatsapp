@@ -1,0 +1,5 @@
+.git
+.direnv
+build
+dist
+*.tar.gz
