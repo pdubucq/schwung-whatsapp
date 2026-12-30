@@ -11,8 +11,10 @@ rm -rf "dist/$MODULE_ID"
 mkdir -p "dist/$MODULE_ID"
 
 echo "Building wa-service (linux/arm64, static, pure Go)..."
+# -buildvcs=false: inside the container the bind-mounted repo belongs to another
+# user, so git refuses ("dubious ownership") and VCS stamping fails.
 CGO_ENABLED=0 GOOS=linux GOARCH=arm64 \
-  go build -trimpath -ldflags="-s -w" \
+  go build -buildvcs=false -trimpath -ldflags="-s -w" \
   -o "dist/$MODULE_ID/wa-service" ./cmd/wa-service
 chmod +x "dist/$MODULE_ID/wa-service"
 

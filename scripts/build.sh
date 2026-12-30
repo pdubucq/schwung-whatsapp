@@ -19,4 +19,10 @@ fi
 
 . scripts/docker.sh
 IMAGE="$(builder_image "$REPO")"
-run_docker run --rm -v "$(docker_path "$REPO")":/build "$IMAGE" bash /build/scripts/in-docker/build.sh
+# The named volumes keep Go's module and build caches between runs, so only
+# the first build downloads dependencies.
+run_docker run --rm \
+    -v "$(docker_path "$REPO")":/build \
+    -v schwung-whatsapp-gomod:/tmp/go-mod-cache \
+    -v schwung-whatsapp-gocache:/tmp/go-cache \
+    "$IMAGE" bash /build/scripts/in-docker/build.sh

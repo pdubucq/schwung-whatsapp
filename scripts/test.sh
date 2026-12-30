@@ -15,4 +15,8 @@ fi
 
 . scripts/docker.sh
 IMAGE="$(builder_image "$REPO")"
-run_docker run --rm -v "$(docker_path "$REPO")":/build "$IMAGE" bash /build/scripts/in-docker/test.sh
+run_docker run --rm \
+    -v "$(docker_path "$REPO")":/build \
+    -v schwung-whatsapp-gomod:/tmp/go-mod-cache \
+    -v schwung-whatsapp-gocache:/tmp/go-cache \
+    "$IMAGE" bash /build/scripts/in-docker/test.sh
